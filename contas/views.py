@@ -1,18 +1,18 @@
-
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth import get_user_model
+from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
 from django.shortcuts import render, redirect
-from django.contrib.auth import logout
-from django.shortcuts import redirect
 
 from .forms import LoginForm, CadastroForm
 
 User = get_user_model()
 
+
+@never_cache
 def login_usuario(request):
     if request.user.is_authenticated:
-        return redirect("index")
+        return redirect("agenda:index")
 
     form = LoginForm(request.POST or None)
 
@@ -41,14 +41,16 @@ def login_usuario(request):
         {"form": form},
     )
 
+
+@never_cache
 def cadastro_usuario(request):
     if request.user.is_authenticated:
-        return redirect("inicio")
+        return redirect("agenda:index")
 
     form = CadastroForm(request.POST or None)
 
     if request.method == "POST" and form.is_valid():
-        email = form.cleaned_data["email"]
+        email = form.cleaned_data["email"].strip().lower()
         senha = form.cleaned_data["senha"]
 
         User.objects.create_user(
@@ -70,17 +72,29 @@ def cadastro_usuario(request):
         {"form": form},
     )
 
-def inicio(request):
-    if not request.user.is_authenticated:
-        return redirect("login")
 
+@never_cache
+@login_required
+def inicio(request):
     return render(request, "contas/inicio.html")
 
+
 def sair_usuario(request):
-    if request.method == "POST":
-        logout(request)
+    logout(request)
+    request.session.flush()
+    messages.info(request, "Sessão encerrada com sucesso.")
     return redirect("login")
 
-def logout_usuario(request):
-    logout(request)
-    return redirect("login")
+
+@never_cache
+@login_required
+def excluir_conta(request):
+    if request.method == "POST":
+        usuario = request.user
+        logout(request)
+        request.session.flush()
+        usuario.delete()
+        messages.success(request, "Sua conta foi excluída permanentemente.")
+        return redirect("login")
+
+    return render(request, "contas/confirmar_exclusao.html")

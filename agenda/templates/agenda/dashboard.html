@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -98,6 +97,42 @@
             background: var(--verde-escuro);
         }
 
+        .acoes-conta {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .botao-excluir-conta {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: transparent;
+            color: #b02a37;
+            border: 1px solid #dc3545;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .botao-excluir-conta:hover {
+            background-color: #f8d7da;
+        }
+
+        .botao-sair {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .botao-sair:hover {
+            background-color: #bb2d3b;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -139,15 +174,11 @@
             </p>
         </section>
 
-        <div style="text-align: right; margin-bottom: 20px;">
-            <a href="{% url 'logout' %}"
-               style="display: inline-block;
-                      padding: 10px 16px;
-                      background-color: #dc3545;
-                      color: white;
-                      text-decoration: none;
-                      border-radius: 6px;
-                      font-weight: bold;">
+        <div class="acoes-conta">
+            <a href="{% url 'excluir_conta' %}" class="botao-excluir-conta">
+                Excluir Conta
+            </a>
+            <a href="{% url 'logout' %}" class="botao-sair">
                 Encerrar Sessão
             </a>
         </div>
@@ -198,4 +229,3 @@
     </footer>
 </body>
 </html>
-```

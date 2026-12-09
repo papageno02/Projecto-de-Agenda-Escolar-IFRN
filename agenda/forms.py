@@ -1,7 +1,32 @@
 
 from django import forms
 from .models import Evento
+from .models import Turma
 
+class TurmaForm(forms.ModelForm):
+    class Meta:
+        model = Turma
+        fields = ['nome', 'disciplina', 'periodo', 'descricao']
+        widgets = {
+            'nome': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex: INFO 4M'
+            }),
+            'disciplina': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex: Projeto de Desenvolvimento de Software'
+            }),
+            'periodo': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex: 2026.2'
+            }),
+            'descricao': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Observações sobre a turma (opcional)...'
+            }),
+        }
+        
 
 class EventoForm(forms.ModelForm):
     class Meta:
